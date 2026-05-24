@@ -1,0 +1,5 @@
+# Статический сайт Might Coffee — деплой через Nixpacks в Dokploy
+providers = ["staticfile"]
+
+[variables]
+NODE_ENV = "production"

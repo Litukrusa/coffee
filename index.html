@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Might Coffee — кофейня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo">
+        <span class="logo__mark">M</span>
+        <span class="logo__text">Might Coffee</span>
+      </a>
+      <nav class="nav" aria-label="Основное меню">
+        <a href="#menu" class="nav__link">Меню</a>
+        <a href="#about" class="nav__link">О нас</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+      </nav>
+      <button type="button" class="cart-btn" id="cartToggle" aria-label="Открыть корзину">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>
+        </svg>
+        <span class="cart-btn__count" id="cartCount">0</span>
+      </button>
+      <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__content">
+        <p class="hero__tag">С 2019 · свежая обжарка</p>
+        <h1 class="hero__title">Кофе, который<br><em>бодрит по-настоящему</em></h1>
+        <p class="hero__text">Зерно из Эфиопии, Колумбии и Бразилии. Авторские напитки и выпечка каждый день.</p>
+        <div class="hero__actions">
+          <a href="#menu" class="btn btn--primary">Смотреть меню</a>
+          <a href="#contacts" class="btn btn--ghost">Как нас найти</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Меню</h2>
+          <p class="section__sub">Выберите напитки и добавьте в корзину</p>
+        </div>
+        <div class="filters" id="filters" role="tablist" aria-label="Категории меню"></div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--cream" id="about">
+      <div class="container about">
+        <div class="about__text">
+          <h2 class="section__title">О Might Coffee</h2>
+          <p>Мы — небольшая кофейня в центре города. Обжариваем зерно два раза в неделю, готовим альтернативу на V60 и Aeropress, а бариста всегда подскажет, что взять с собой.</p>
+          <ul class="about__stats">
+            <li><strong>12+</strong><span>сортов зерна</span></li>
+            <li><strong>4.9</strong><span>рейтинг гостей</span></li>
+            <li><strong>08–22</strong><span>ежедневно</span></li>
+          </ul>
+        </div>
+        <div class="about__card" aria-hidden="true">
+          <div class="about__cup"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container contacts">
+        <div>
+          <h2 class="section__title">Контакты</h2>
+          <address class="contacts__list">
+            <p><span>Адрес</span> ул. Примерная, 24</p>
+            <p><span>Телефон</span> <a href="tel:+79001234567">+7 900 123-45-67</a></p>
+            <p><span>Время</span> ежедневно 08:00 — 22:00</p>
+          </address>
+        </div>
+        <form class="subscribe" id="subscribeForm">
+          <p class="subscribe__label">Подписка на акции</p>
+          <div class="subscribe__row">
+            <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+            <button type="submit" class="btn btn--primary">OK</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Might Coffee</p>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true" aria-labelledby="cartTitle">
+    <div class="cart-panel__overlay" id="cartOverlay"></div>
+    <div class="cart-panel__drawer">
+      <header class="cart-panel__head">
+        <h2 id="cartTitle">Корзина</h2>
+        <button type="button" class="cart-panel__close" id="cartClose" aria-label="Закрыть">×</button>
+      </header>
+      <div class="cart-panel__body" id="cartItems"></div>
+      <footer class="cart-panel__foot">
+        <div class="cart-panel__total">
+          <span>Итого</span>
+          <strong id="cartTotal">0 ₽</strong>
+        </div>
+        <button type="button" class="btn btn--primary btn--block" id="checkoutBtn" disabled>Оформить заказ</button>
+        <button type="button" class="btn btn--ghost btn--block" id="clearCartBtn">Очистить</button>
+      </footer>
+    </div>
+  </aside>
+
+  <dialog class="modal" id="checkoutModal">
+    <form method="dialog" class="modal__box" id="checkoutForm">
+      <button type="button" class="modal__close" id="modalClose" aria-label="Закрыть">×</button>
+      <h3>Оформление заказа</h3>
+      <p class="modal__sum">Сумма: <strong id="modalTotal">0 ₽</strong></p>
+      <label class="field">
+        <span>Имя</span>
+        <input type="text" name="name" required autocomplete="name">
+      </label>
+      <label class="field">
+        <span>Телефон</span>
+        <input type="tel" name="phone" required placeholder="+7 ..." autocomplete="tel">
+      </label>
+      <label class="field">
+        <span>Комментарий</span>
+        <textarea name="comment" rows="2" placeholder="Без сахара, с собой..."></textarea>
+      </label>
+      <label class="field field--check">
+        <input type="checkbox" name="pickup" checked>
+        <span>Самовывоз через 15–20 мин</span>
+      </label>
+      <button type="submit" class="btn btn--primary btn--block">Подтвердить</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
